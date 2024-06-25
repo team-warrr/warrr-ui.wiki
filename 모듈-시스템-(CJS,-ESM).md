@@ -37,11 +37,11 @@ Node.js에서 파일 모듈을 가져올 때, 정확한 파일명을 찾지 못�
 Node.js에서 외부 패키지를 가져오는 과정에 대해 조금 더 알아봅시다.
 이 과정은 위 경로 결정 알고리즘에 따라 동작합니다.
 require('bar.js')를 호출했을 때 내장 모듈이 아니고, 절대/상대 경로가 아니라면 현재 모듈의 디렉토리에서 시작해 모듈을 검색합니다.
-/home/ry/projects/foo.js에서 require('bar.js') 호출 시 다음 위치들을 순차적으로 검색하며 bar.js를 찾습니다.
-- /home/ry/projects/node_modules/bar.js
-- /home/ry/node_modules/bar.js
-- /home/node_modules/bar.js
-- /node_modules/bar.js
+`/home/ry/projects/foo.js`에서 require('bar.js') 호출 시 다음 위치들을 순차적으로 검색하며 bar.js를 찾습니다.
+- `/home/ry/projects/node_modules/bar.js`
+- `/home/ry/node_modules/bar.js`
+- `/home/node_modules/bar.js`
+- `/node_modules/bar.js`
 
 그리고 외부 패키지를 가져올 때 하위 모듈을 가져올 수도 있습니다.
 예를 들어, require('example-module/path/to/file')는 example-module 패키지 내의 path/to/file 모듈을 요구합니다.
