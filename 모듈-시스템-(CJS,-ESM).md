@@ -1,4 +1,6 @@
 Node.js에는 CommonJS 모듈과 ECMAScript 모듈, 두 가지 모듈 시스템이 있습니다.
+내용을 자세히 알아보기에 앞서 아래 글을 읽고 오시는 걸 추천 드립니다.
+[CommonJS와 ESM에 모두 대응하는 라이브러리 개발하기: exports field](https://toss.tech/article/commonjs-esm-exports-field)
 
 ### CommonJS 
 [Modules: CommonJS modules](https://nodejs.org/api/modules.html)
