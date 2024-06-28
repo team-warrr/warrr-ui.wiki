@@ -48,3 +48,57 @@ require('bar.js')를 호출했을 때 내장 모듈이 아니고, 절대/상대 
 
 그리고 외부 패키지를 가져올 때 하위 모듈을 가져올 수도 있습니다.
 예를 들어, require('example-module/path/to/file')는 example-module 패키지 내의 path/to/file 모듈을 요구합니다.
+
+### ECMAScript
+[Modules: ECMAScript modules](https://nodejs.org/api/esm.html)
+
+Node.js는 다음 사항들을 ECMAScript 모듈로 처리합니다.
+- .mjs 확장자를 가진 파일
+- 가장 가까운 상위 package.json 파일에 type 값이 module인 경우 .js 확장자를 가진 파일
+만약 모듈 시스템에 대한 명시적인 표시가 없다면 Node.js는 ESM 문법응로 코드가 작성되었는지 확인 후 문제가 없다면 ESM으로 인식합니다.
+
+import specifier는 from 뒤에 오는 문자열입니다.
+import specifier로 가능한 것은 다음과 같습니다.
+1. 상대 지정자 (Relative Specifiers)
+    ex) ‘./config.mjs’
+    가져오는 파일의 위치를 기준으로 경로를 참조합니다. 이때, 파일 확장자는 항상 필요합니다.
+2. 비절대 지정자 (Bare Specifiers)
+    ex) ‘some-package’
+    패키지 이름으로 패키지의 메인 엔트리 포인트를 참조하거나, 패키지 이름에 접두어를 붙여 특정 기능 모듈을 참조할 수 있습니다. exports 필드가 없는 패키지의 경우에만 파일 확장자가 필요합니다.
+3. 절대 지정자 (Absolute Specifiers)
+    ex) ‘file:///opt/nodejs/config.js’
+    전체 경로를 직접 참조합니다.
+
+CommonJS와 마찬가지로, 패키지 내 모듈 파일은 패키지 이름에 경로를 추가해 접근할 수 있습니다.
+단 패키지의 package.json에 exports 필드가 있는 경우 패키지 내 파일은 exports에 정의된 경로를 통해서만 접근할 수 있습니다.
+
+import assertions는 import 구문에 추가 정보를 전달할 수 있는 인라인 구문을 제공합니다.
+JSON 파일을 import하는 경우 아래와 같이 필수로 명시해야 합니다. <br />
+```
+import fooData from './foo.json' with { type: 'json' };
+```
+
+ESM은 top-level await를 지원하기 때문에 await 키워드를 최상위 body에서 사용할 수 있습니다. 
+```
+export const five = await Promise.resolve(5);
+```
+```
+import { five } from './a.mjs';
+
+console.log(five); // 5
+```
+
+### CommonJS, ECMAScript
+dynamic import()는 CJS, ESM 모두 지원합니다.
+아래와 dynamic import()를 사용하면, CJS 모듈에서는 ESM 모듈을 로드해서 사용할 수 있습니다.
+```
+async function loadESMModule() {
+    const module = await import('./esmModule.mjs');
+    module.default();
+}
+
+loadESMModule();
+```
+다만, CJS의 require() 함수는 ESM 모듈을 직접적으로 로드할 수 없습니다.
+따라서, CJS 모듈에서 ESM 모듈을 로드하기 위해서는 require 대신 dynamic import()를 사용해야 합니다.
+
