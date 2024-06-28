@@ -20,13 +20,13 @@ require() 호출 시 Node.js가 모듈을 불러오는 불러오는 방법은 �
 - X가 /로 시작하는 경우 파일 시스템의 루트부터 경로를 해석합니다.
 - X가 ./또는 ../로 시작하면 상대 경로를 해석합니다.
 - X가 #으로 시작하는 경우, 패키지의 package.json 파일을 검사한 후 모듈을 로드합니다.
-    - `const packageModule = require('#lib/utils');`
+    - `const packageModule = require('#lib/utils');` <br />
     이때, '#lib/utils'는 현재 모듈이 위치한 디렉토리의 부모 디렉토리의 package.json 파일에서 "exports" 필드를 참조하여 lib/utils 모듈을 로드합니다.
 - X가 패키지의 자기 참조인 경우, 패키지 내부 자원을 로드합니다.
-    - `const internalModule = require('./internal-module');`
+    - `const internalModule = require('./internal-module');` <br />
     이때, './internal-module'는 현재 패키지 내의 internal-module 모듈을 로드합니다.
 - X가 node_modules에 있는 외부 패키지인 경우 node_modules 디렉터리에서 패키지를 검색하여 로드합니다.
-    - `const externalModule = require('lodash');`
+    - `const externalModule = require('lodash');` <br />
     이때, 'lodash'는 node_modules 디렉토리에서 lodash 패키지를 검색하여 해당 패키지의 모듈을 로드합니다.
 이 과정에서 모듈을 찾을 수 없다면 에러를 발생시킵니다.
 
