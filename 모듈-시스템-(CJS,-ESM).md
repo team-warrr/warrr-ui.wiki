@@ -100,6 +100,6 @@ async function loadESMModule() {
 
 loadESMModule();
 ```
-다만, CJS의 require() 함수는 ESM 모듈을 직접적으로 로드할 수 없습니다.
+다만, CJS의 require() 함수는 ESM 모듈을 직접적으로 로드할 수 없습니다. <br />
 따라서, CJS 모듈에서 ESM 모듈을 로드하기 위해서는 require 대신 dynamic import()를 사용해야 합니다.
 
