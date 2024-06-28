@@ -27,26 +27,27 @@ require() 호출 시 Node.js가 모듈을 불러오는 불러오는 방법은 �
     이때, './internal-module'는 현재 패키지 내의 internal-module 모듈을 로드합니다.
 - X가 node_modules에 있는 외부 패키지인 경우 node_modules 디렉터리에서 패키지를 검색하여 로드합니다.
     - `const externalModule = require('lodash');` <br />
-    이때, 'lodash'는 node_modules 디렉토리에서 lodash 패키지를 검색하여 해당 패키지의 모듈을 로드합니다.
+    이때, 'lodash'는 node_modules 디렉토리에서 lodash 패키지를 검색하여 해당 패키지의 모듈을 로드합니다. <br />
+
 이 과정에서 모듈을 찾을 수 없다면 에러를 발생시킵니다.
 
-Node.js 코어 모듈은 일반적으로 lib/ 폴더에 위치해 있습니다.
+Node.js 코어 모듈은 일반적으로 lib/ 폴더에 위치해 있습니다. <br />
 코어 모듈은 이 lib/ 폴더에서 가져오게 됩니다.
 
-Node.js에서 파일 모듈을 가져올 때, 정확한 파일명을 찾지 못하면, .js, .json, .node 확장자를 붙여 검색을 시도합니다.
-만약, 로드하는 과정에서 다른 확장자를 가진 것을 발견할 시 확장자를 포함한 이름을 require() 함수에 넘겨주게 됩니다.
+Node.js에서 파일 모듈을 가져올 때, 정확한 파일명을 찾지 못하면, .js, .json, .node 확장자를 붙여 검색을 시도합니다. <br />
+만약, 로드하는 과정에서 다른 확장자를 가진 것을 발견할 시 확장자를 포함한 이름을 require() 함수에 넘겨주게 됩니다. <br />
 확장자를 명시하게 되면 파일 탐색 과정에서 추가적인 검색 단계를 생략할 수 있어 약간의 속도 향상을 가져올 수 있습니다.
 
-Node.js에서 외부 패키지를 가져오는 과정에 대해 조금 더 알아봅시다.
-이 과정은 위 경로 결정 알고리즘에 따라 동작합니다.
-require('bar.js')를 호출했을 때 내장 모듈이 아니고, 절대/상대 경로가 아니라면 현재 모듈의 디렉토리에서 시작해 모듈을 검색합니다.
+Node.js에서 외부 패키지를 가져오는 과정에 대해 조금 더 알아봅시다. <br />
+이 과정은 위 경로 결정 알고리즘에 따라 동작합니다. <br />
+require('bar.js')를 호출했을 때 내장 모듈이 아니고, 절대/상대 경로가 아니라면 현재 모듈의 디렉토리에서 시작해 모듈을 검색합니다. <br />
 `/home/ry/projects/foo.js`에서 require('bar.js') 호출 시 다음 위치들을 순차적으로 검색하며 bar.js를 찾습니다.
 - `/home/ry/projects/node_modules/bar.js`
 - `/home/ry/node_modules/bar.js`
 - `/home/node_modules/bar.js`
 - `/node_modules/bar.js`
 
-그리고 외부 패키지를 가져올 때 하위 모듈을 가져올 수도 있습니다.
+그리고 외부 패키지를 가져올 때 하위 모듈을 가져올 수도 있습니다. <br />
 예를 들어, require('example-module/path/to/file')는 example-module 패키지 내의 path/to/file 모듈을 요구합니다.
 
 ### ECMAScript
@@ -59,17 +60,17 @@ Node.js는 다음 사항들을 ECMAScript 모듈로 처리합니다.
 
 import specifier는 from 뒤에 오는 문자열입니다.
 import specifier로 가능한 것은 다음과 같습니다.
-1. 상대 지정자 (Relative Specifiers)
-    ex) ‘./config.mjs’
-    가져오는 파일의 위치를 기준으로 경로를 참조합니다. 이때, 파일 확장자는 항상 필요합니다.
-2. 비절대 지정자 (Bare Specifiers)
-    ex) ‘some-package’
-    패키지 이름으로 패키지의 메인 엔트리 포인트를 참조하거나, 패키지 이름에 접두어를 붙여 특정 기능 모듈을 참조할 수 있습니다. exports 필드가 없는 패키지의 경우에만 파일 확장자가 필요합니다.
-3. 절대 지정자 (Absolute Specifiers)
-    ex) ‘file:///opt/nodejs/config.js’
+1. 상대 지정자 (Relative Specifiers) <br />
+    ex) ‘./config.mjs’ <br />
+    가져오는 파일의 위치를 기준으로 경로를 참조합니다. <br /> 이때, 파일 확장자는 항상 필요합니다.
+2. 비절대 지정자 (Bare Specifiers) <br />
+    ex) ‘some-package’ <br />
+    패키지 이름으로 패키지의 메인 엔트리 포인트를 참조하거나, 패키지 이름에 접두어를 붙여 특정 기능 모듈을 참조할 수 있습니다. <br /> exports 필드가 없는 패키지의 경우에만 파일 확장자가 필요합니다.
+3. 절대 지정자 (Absolute Specifiers) <br />
+    ex) ‘file:///opt/nodejs/config.js’ <br />
     전체 경로를 직접 참조합니다.
 
-CommonJS와 마찬가지로, 패키지 내 모듈 파일은 패키지 이름에 경로를 추가해 접근할 수 있습니다.
+CommonJS와 마찬가지로, 패키지 내 모듈 파일은 패키지 이름에 경로를 추가해 접근할 수 있습니다. <br />
 단 패키지의 package.json에 exports 필드가 있는 경우 패키지 내 파일은 exports에 정의된 경로를 통해서만 접근할 수 있습니다.
 
 import assertions는 import 구문에 추가 정보를 전달할 수 있는 인라인 구문을 제공합니다.
@@ -89,7 +90,7 @@ console.log(five); // 5
 ```
 
 ### CommonJS, ECMAScript
-dynamic import()는 CJS, ESM 모두 지원합니다.
+dynamic import()는 CJS, ESM 모두 지원합니다. <br />
 아래와 dynamic import()를 사용하면, CJS 모듈에서는 ESM 모듈을 로드해서 사용할 수 있습니다.
 ```
 async function loadESMModule() {
